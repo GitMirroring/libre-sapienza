@@ -1,0 +1,53 @@
+Copyright (C) 2020 Andrea G. Monaco
+
+Copying and distribution of this file, with or without modification,
+are permitted in any medium without royalty provided the copyright
+notice and this notice are preserved.  This file is offered as-is,
+without any warranty.
+
+
+***
+
+libre-sapienza is a tool to access and operate the InfoStud service
+for Sapienza University students.
+libre-sapienza is free software released under the GNU GPL v3 or later.
+
+The INSTALL file is the generic one shipped with autoconf and does not
+contain specific instructions about this package.
+To build the program you need libcurl for networking operations and
+libjansson to parse JSON data. If you are using a GNU+Linux distro
+you need dev version of these packages so that you have header files too.
+
+If you are ok with the dependencies, just run the usual
+
+$ ./configure
+$ make
+
+in the source top directory. The executable is named libre-sapienza and you
+can find it in the same directory.
+
+Please report bugs, suggestions and patches to monacoandrea94@gmail.com
+
+
+***
+
+libre-sapienza è uno strumento per accedere e utilizzare il servizio
+InfoStud per studenti dell'Università Sapienza.
+libre-sapienza è software libero rilasciato sotto licenza GNU GPL v3 o 
+versioni successive.
+
+Il file INSTALL è quello generico che viene distribuito con autoconf
+e non fornisce istruzioni specifiche per questo pacchetto.
+Per compilare il programma serve libcurl per le operazioni di rete e
+libjansson per interpretare i dati JSON. Se usi una distribuzione di GNU+Linux
+devi avere le versioni dev dei pacchetti che comprendono anche i file header.
+
+Se sei a posto con le dipendenze, esegui il solito
+
+$ ./configure
+$ make
+
+nella cartella top del sorgente. L'eseguibile si chiama libre-sapienza e si
+trova nella stessa cartella.
+
+Per favore riporta bug, suggerimenti e patch a monacoandrea94@gmail.com
