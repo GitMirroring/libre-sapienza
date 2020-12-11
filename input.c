@@ -26,12 +26,14 @@
 #include <libintl.h>
 #define _(String) gettext (String)
 
+#include <readline/readline.h>
+
 #include "input.h"
 
 
-/* read password with disabled echo */
+/* read password with disabled echo and using readline */
 const char *
-read_password (void)
+readline_password (const char *prompt)
 {
   char *pass = NULL;
   size_t pass_l = 0;
@@ -44,24 +46,23 @@ read_password (void)
   tcsetattr (fileno (stdin), TCSAFLUSH, &t_new);
 
   /* maximum password size allowed by the server is 16 */
-  pass = malloc (32);
+  /*  pass = malloc (32);
   if (!pass)
     {
       fprintf (stderr, _("memory exhausted!\n"));
       exit (1);
     }
-  pass_l = 32;
+    pass_l = 32;*/
   
-  printf (_("password: "));
-  r = getline (&pass, &pass_l, stdin);
-  if (r == -1)
+  pass = readline (prompt);
+  /*if (r == -1)
     {
       fprintf (stderr, _("input error\n"));
       exit (1);
-    }
+      }*/
   
   /* getline also returns the newline, so discard it */
-  pass [r-1] = 0;
+  /* pass [r-1] = 0;*/
   putchar ('\n');
   tcsetattr (fileno (stdin), TCSAFLUSH, &t_old);
 
@@ -72,14 +73,14 @@ read_password (void)
 /* read an integer from the keyboard in a robust way, using getline and then converting with strtol.
    takes as an argument the estimated size of input, to preallocate the array */
 int
-read_int (int est)
+readline_int (const char *prompt)
 {
   char *buff;
-  size_t buff_l;
+  //  size_t buff_l;
   int ret;
 
   /* preallocate the likely (maximum) dimension in digit of the number */
-  buff = malloc (est);
+  /*buff = malloc (est);
   
   if (!buff)
     {
@@ -87,14 +88,15 @@ read_int (int est)
       exit (1);
     }
   
-  buff_l = est;
+    buff_l = est; */
  
-  if (getline (&buff, &buff_l, stdin) == -1)
+  /*if (getline (&buff, &buff_l, stdin) == -1)
     {
       fprintf (stderr, _("input error\n"));
       exit (1);
-    }
+      }*/
 
+  buff = readline (prompt);
   ret = strtol (buff, NULL, 10);
   free (buff);
   return ret;
@@ -112,7 +114,6 @@ prompt_and_read_user_action (void)
 	    "4 - print student info\n"
 	    "5 - print paid taxes\n"
 	    "6 - print unpaid taxes\n"
-	    "7 - exit\n\n"
-	    "> "));
-  return read_int (8);
+	    "7 - exit\n\n"));
+  return readline_int ("> ");
 }

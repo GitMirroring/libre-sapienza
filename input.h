@@ -25,11 +25,11 @@
 
 
 /* read password with disabled echo */
-const char *read_password (void);
+const char *readline_password (const char *prompt);
 
 /* read an integer from the keyboard in a robust way, using getline and then converting.
    takes as an argument the estimated size of input, to preallocate the array */
-int read_int (int est);
+int readline_int (const char *prompt);
 
 /* print prompt and read user action */
 int prompt_and_read_user_action (void);

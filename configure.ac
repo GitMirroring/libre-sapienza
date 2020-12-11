@@ -26,9 +26,11 @@ AM_INIT_AUTOMAKE
 # Checks for programs.
 AC_PROG_CC
 
-# Checks for libraries.
+# Checks for libraries; first argument is the name of the library, second one
+# is an example function to look for
 AC_CHECK_LIB([curl], [curl_global_init])
 AC_CHECK_LIB([jansson], [json_loads])
+AC_CHECK_LIB([readline], [readline])
 
 # Checks for header files.
 AC_CHECK_HEADERS([libintl.h locale.h stdlib.h string.h termios.h unistd.h])

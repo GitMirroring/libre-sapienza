@@ -55,8 +55,10 @@ main (int argc, char *argv[])
   //json_t *av_exams;
   //struct exam_l *av_exams_list = NULL;
 
-  int choice;
-  
+  /* user choice in the main menu */
+  int choice = 0;
+
+  /* initialize gettext for translation */
   setlocale (LC_ALL, "");
   bindtextdomain ("libre-sapienza", "locale");
   textdomain ("locale");
@@ -76,10 +78,9 @@ main (int argc, char *argv[])
 
   print_startup_message ();
   
-  printf (_("student id: "));
-  studentid = read_int (16);
+  studentid = readline_int (_("student id: "));
   
-  pass = read_password ();
+  pass = readline_password (_("password: "));
   
   attempt_login (pass);
 
@@ -126,7 +127,7 @@ main (int argc, char *argv[])
       choice = prompt_and_read_user_action ();
     }
 
-  printf (_("exiting...\n"));
+  printf (_("goodbye! exiting...\n"));
   curl_easy_cleanup (curl_handle);
   
   return 0;
