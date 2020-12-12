@@ -23,7 +23,7 @@
 #include <stdlib.h>
 #include <termios.h>
 
-#include <libintl.h>
+#include "gettext.h"
 #define _(String) gettext (String)
 
 #include <readline/readline.h>

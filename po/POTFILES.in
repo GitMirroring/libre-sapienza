@@ -1,0 +1,8 @@
+# List of source files which contain translatable strings.
+main.c
+student.c
+tax.c
+exam.c
+input.c
+network.c
+util.c

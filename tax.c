@@ -22,7 +22,7 @@
 #include <stdio.h>
 #include <jansson.h>
 
-#include <libintl.h>
+#include "gettext.h"
 #define _(String) gettext (String)
 
 #include "network.h"

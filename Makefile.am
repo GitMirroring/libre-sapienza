@@ -16,8 +16,13 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #
 
+SUBDIRS = po
 
-AM_CFLAGS = -g -Wall -DLOCALEDIR=\"po\"
+AM_CFLAGS = -g -Wall -DLOCALEDIR='"$(localedir)"'
 
 bin_PROGRAMS = libre-sapienza
 libre_sapienza_SOURCES = student.c student.h exam.c exam.h input.c input.h tax.c tax.h main.c main.h network.c network.h util.c util.h
+
+ACLOCAL_AMFLAGS = -I m4
+
+EXTRA_DIST = config.rpath m4/ChangeLog
