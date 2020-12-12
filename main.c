@@ -60,8 +60,8 @@ main (int argc, char *argv[])
 
   /* initialize gettext for translation */
   setlocale (LC_ALL, "");
-  bindtextdomain ("libre-sapienza", "locale");
-  textdomain ("locale");
+  bindtextdomain (PACKAGE, LOCALEDIR);
+  textdomain (PACKAGE);
   
   if (curl_global_init (CURL_GLOBAL_ALL))
     {
