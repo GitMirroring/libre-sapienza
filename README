@@ -14,17 +14,25 @@ libre-sapienza is free software released under the GNU GPL v3 or later.
 
 The INSTALL file is the generic one shipped with autoconf and does not
 contain specific instructions about this package.
-To build the program you need libcurl for networking operations and
-libjansson to parse JSON data. If you are using a GNU+Linux distro
-you need dev version of these packages so that you have header files too.
 
-If you are ok with the dependencies, just run the usual
+To build the program you need libcurl for networking operations,
+libjansson to parse JSON data, gettext for internationalization and
+libreadline for line editing. If you are using a GNU+Linux distro you
+need dev version of these packages so that you have header files too.
 
-$ ./configure
-$ make
+If you have a snapshot from the repository, first you need to run
 
-in the source top directory. The executable is named libre-sapienza and you
-can find it in the same directory.
+  $ autoreconf -fi
+
+in the top directory. You need the GNU autotools for this.
+
+Then, if you are ok with the dependencies, just run
+
+  $ ./configure
+  $ make
+
+in the source top directory.  The executable is named libre-sapienza
+and you can find it in the same directory.
 
 Please report bugs, suggestions and patches to monacoandrea94@gmail.com
 
@@ -38,16 +46,26 @@ versioni successive.
 
 Il file INSTALL è quello generico che viene distribuito con autoconf
 e non fornisce istruzioni specifiche per questo pacchetto.
-Per compilare il programma serve libcurl per le operazioni di rete e
-libjansson per interpretare i dati JSON. Se usi una distribuzione di GNU+Linux
-devi avere le versioni dev dei pacchetti che comprendono anche i file header.
 
-Se sei a posto con le dipendenze, esegui il solito
+Per compilare il programma serve libcurl per le operazioni di rete,
+libjansson per interpretare le risposte JSON, gettext per
+l'internazionalizzazione e libreadline per l'editing di riga.  Se usi
+una distribuzione di GNU+Linux devi avere le versioni dev dei
+pacchetti che comprendono anche i file header.
 
-$ ./configure
-$ make
+Se hai uno snapshot del repository, esegui
 
-nella cartella top del sorgente. L'eseguibile si chiama libre-sapienza e si
-trova nella stessa cartella.
+  $ autoreconf -fi
+
+nella cartella principale. Devi avere i GNU autotools perché questo
+funzioni.
+
+Quindi, se sei a posto con le dipendenze, esegui i soliti
+
+  $ ./configure
+  $ make
+
+nella cartella top del sorgente. L'eseguibile si chiama libre-sapienza
+e si trova nella stessa cartella.
 
 Per favore riporta bug, suggerimenti e patch a monacoandrea94@gmail.com
