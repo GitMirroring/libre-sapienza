@@ -31,73 +31,44 @@
 #include "input.h"
 
 
-/* read password with disabled echo and using readline */
+/* read password with disabled echo and using readline, showing a given prompt on the same line  */
 const char *
 readline_password (const char *prompt)
 {
   char *pass = NULL;
-  size_t pass_l = 0;
-  int r;
   struct termios t_old, t_new;
-  
+
+  /* disable echo */
   tcgetattr (fileno (stdin), &t_old);
   t_new = t_old;
   t_new.c_lflag &= ~ECHO;
   tcsetattr (fileno (stdin), TCSAFLUSH, &t_new);
 
-  /* maximum password size allowed by the server is 16 */
-  /*  pass = malloc (32);
-  if (!pass)
-    {
-      fprintf (stderr, _("memory exhausted!\n"));
-      exit (1);
-    }
-    pass_l = 32;*/
-  
+  /* read password with line editing. readline discards the newline */
   pass = readline (prompt);
-  /*if (r == -1)
-    {
-      fprintf (stderr, _("input error\n"));
-      exit (1);
-      }*/
-  
-  /* getline also returns the newline, so discard it */
-  /* pass [r-1] = 0;*/
+
+  /* put a newline, because echo is off */
   putchar ('\n');
+
+  /* restore echo */
   tcsetattr (fileno (stdin), TCSAFLUSH, &t_old);
 
   return pass;
 }
 
 
-/* read an integer from the keyboard in a robust way, using getline and then converting with strtol.
-   takes as an argument the estimated size of input, to preallocate the array */
+/* read an integer using readline, showing a given prompt on the same line */
 int
 readline_int (const char *prompt)
 {
   char *buff;
-  //  size_t buff_l;
   int ret;
 
-  /* preallocate the likely (maximum) dimension in digit of the number */
-  /*buff = malloc (est);
-  
-  if (!buff)
-    {
-      fprintf (stderr, _("memory exhausted!\n"));
-      exit (1);
-    }
-  
-    buff_l = est; */
- 
-  /*if (getline (&buff, &buff_l, stdin) == -1)
-    {
-      fprintf (stderr, _("input error\n"));
-      exit (1);
-      }*/
-
   buff = readline (prompt);
+
+  /* convert to integer */
   ret = strtol (buff, NULL, 10);
+  
   free (buff);
   return ret;
 }

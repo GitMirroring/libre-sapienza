@@ -24,12 +24,13 @@
 #include "config.h"
 
 
-/* read password with disabled echo */
+/* read password with disabled echo and using readline, showing a given prompt on the same line  */
 const char *readline_password (const char *prompt);
 
-/* read an integer from the keyboard in a robust way, using getline and then converting.
-   takes as an argument the estimated size of input, to preallocate the array */
+
+/* read an integer using readline, showing a given prompt on the same line */
 int readline_int (const char *prompt);
+
 
 /* print prompt and read user action */
 int prompt_and_read_user_action (void);
