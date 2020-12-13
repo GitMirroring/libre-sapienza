@@ -30,9 +30,10 @@
 #include "tax.h"
 
 
+/* Keep these global variables as cache */
+
 /* paid taxes in this year */
 json_t *paid_taxes = NULL;
-
 
 /* taxes yet to pay */
 json_t *unpaid_taxes = NULL;
