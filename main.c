@@ -99,42 +99,37 @@ main (int argc, char *argv[])
       if (STREQ (choice, "h"))
 	{
 	  print_help ();
-	  continue;
 	}
 
-      if (STREQ (choice, "l"))
+      else if (STREQ (choice, "l"))
 	{
 	  studentid = readline_int (_("student id: "));
 	  pass = readline_password (_("password: "));
 	  request_token (pass);
-	  continue;
 	}
       
-      if (STREQ (choice, "a") || STREQ (choice, "a!"))
+      else if (STREQ (choice, "a") || STREQ (choice, "a!"))
 	{
 	  if (!available_exams || STREQ (choice, "a!"))
 	    request_available_exams ();
 	  print_available_exams ();
-	  continue;
 	}
 
-      if (STREQ (choice, "c") || STREQ (choice, "c!"))
+      else if (STREQ (choice, "c") || STREQ (choice, "c!"))
 	{
 	  if (!completed_exams || STREQ (choice, "c!"))
 	    request_completed_exams ();
 	  print_completed_exams ();
-	  continue;
 	}
 
-      if (STREQ (choice, "r") || STREQ (choice, "r!"))
+      else if (STREQ (choice, "r") || STREQ (choice, "r!"))
 	{
 	  if (!active_reservations || STREQ (choice, "r!"))
 	    request_active_reservations ();
 	  print_active_reservations ();
-	  continue;
 	}
 
-      if (STREQ (choice, "d") || STREQ (choice, "d!"))
+      else if (STREQ (choice, "d") || STREQ (choice, "d!"))
 	{
 	  exam_n = readline_int ("exam: ");
 	  /* index provided by user starts by one, internal one starts from zero */
@@ -142,34 +137,32 @@ main (int argc, char *argv[])
 	  print_available_exam_dates ();
 	}
       
-      if (STREQ (choice, "s") || STREQ (choice, "s!"))
+      else if (STREQ (choice, "s") || STREQ (choice, "s!"))
 	{
 	  if (!student_info || STREQ (choice, "s!"))
 	    request_student_info ();
 	  print_student_info ();
-	  continue;
 	}
 
-      if (STREQ (choice, "t") || STREQ (choice, "t!"))
+      else if (STREQ (choice, "t") || STREQ (choice, "t!"))
 	{
 	  if (!paid_taxes || STREQ (choice, "t!"))
 	    request_paid_taxes ();
 	  print_taxes_json (1);
-	  continue;
 	}
 
-      if (STREQ (choice, "u") || STREQ (choice, "u!"))
+      else if (STREQ (choice, "u") || STREQ (choice, "u!"))
 	{
 	  if (!unpaid_taxes || STREQ (choice, "u!"))
 	    request_unpaid_taxes ();
 	  print_taxes_json (0);
-	  continue;
 	}
 
-      if (STREQ (choice, "q"))
+      else if (STREQ (choice, "q"))
 	break;
       
-      fprintf (stderr, _("not an option!\n\n"));
+      else
+	fprintf (stderr, _("not an option!\n\n"));
     }
 
   printf (_("goodbye! exiting...\n"));
