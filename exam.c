@@ -181,9 +181,16 @@ void print_available_exam_dates (void)
   json_t *x;
   int i;
 
-  for (i = 0, x = json_array_get (appelli, 0); x; x = json_array_get (appelli, ++i))
+  i = 0;
+  x = json_array_get (appelli, 0);
+
+  if (x)
+    printf (_("%s, %.1f cfus\n\n"), json_string_value (json_object_get (x, "descrizione")),
+	    json_real_value (json_object_get (x, "crediti")));
+		      
+  for (; x; x = json_array_get (appelli, ++i))
     {
-      printf (_("%2d - %s\n"
+      printf (_("%2d - %lld\n"
 		"      channel %s\n"
 		"      teacher %s\n"
 		"      date %s\n"
