@@ -78,7 +78,8 @@ write_callback (char *ptr, size_t size, size_t nmemb, void *userdata)
 void
 empty_response (void)
 {
-  resp_c = response [0] = 0;
+  if (response)
+    resp_c = response [0] = 0;
 }
 
 
