@@ -49,6 +49,7 @@ json_t *active_reservations = NULL;
 /* list of available dates for a given exam */
 json_t *available_exam_dates = NULL;
 
+
 /* create a list of available exams from the json array sent by the server */
 struct exam_l *
 load_available_exams (const json_t *ex)
@@ -173,4 +174,29 @@ void print_active_reservations (void)
 
 
 void print_available_exam_dates (void)
-{}
+{
+  json_t *rit = json_object_get (available_exam_dates, "ritorno");
+  json_t *appelli = json_object_get (rit, "appelli");
+
+  json_t *x;
+  int i;
+
+  for (i = 0, x = json_array_get (appelli, 0); x; x = json_array_get (appelli, ++i))
+    {
+      printf (_("%2d - %s\n"
+		"      channel %s\n"
+		"      teacher %s\n"
+		"      date %s\n"
+		"      reservable between %s and %s\n"
+		"      notes: %s\n\n"),
+	      i+1, json_integer_value (json_object_get (x, "codAppe")),
+	      json_string_value (json_object_get (x, "canale")),
+	      json_string_value (json_object_get (x, "docente")),
+	      json_string_value (json_object_get (x, "dataAppe")),
+	      json_string_value (json_object_get (x, "dataInizioPrenotazione")),
+	      json_string_value (json_object_get (x, "dataFinePrenotazione")),
+	      json_string_value (json_object_get (x, "note")));
+    }
+  if (i==0)
+    printf ("there is no exam\n");
+}
