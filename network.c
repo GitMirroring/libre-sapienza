@@ -254,9 +254,9 @@ int
 request_available_exam_dates (int index)
 {
   json_error_t error;
-  char *modulecode;
-  char *coursecode;
-  char *academicyear;
+  const char *modulecode;
+  const char *coursecode;
+  const char *academicyear;
   json_t *rit, *esami, *ex;
   
   if (!student_info)
@@ -280,10 +280,11 @@ request_available_exam_dates (int index)
   coursecode = json_string_value (json_object_get (ex, "codiceCorsoInsegnamento"));
   
   rit = json_object_get (student_info, "ritorno");
-  academicyear = json_string_value (json_object_get (rit, "annoCorso"));
+  academicyear = json_string_value (json_object_get (rit, "annoAccaAtt"));
   
   snprintf (url_buffer, URL_BUFFER_SIZE, BASE_URL "/appello/ricerca?ingresso=%s&tipoRicerca=%s&criterio=%s&codiceCorso=%s&annoAccaAuto=%s",
-	    token, 4, modulecode, coursecode, academicyear);
+	    token, "4", modulecode, coursecode, academicyear);
+  printf ("%s\n", url_buffer);
   perform_get_request (url_buffer);
   
   available_exam_dates = json_loads (response, 0, &error);
