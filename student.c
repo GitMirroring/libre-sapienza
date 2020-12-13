@@ -28,7 +28,13 @@
 #include "student.h"
 
 
+/* Student information as sent by the server. We keep it as cache */
+
 json_t *student_info = NULL;
+
+
+#define STINFO_GET_STR(var, field) (json_string_value (json_object_get (var, field)))
+#define STINFO_GET_INT(var, field) (json_integer_value (json_object_get (var, field)))
 
 
 void
@@ -55,22 +61,22 @@ print_student_info (void)
 	    "last enrollment %s\n\n"
 
 	    "erasmus student: %s\n\n"),
-	  json_string_value (json_object_get (rit, "cognome")),
-	  json_string_value (json_object_get (rit, "nome")),
-	  json_string_value (json_object_get (rit, "codiceFiscale")),
-	  json_string_value (json_object_get (rit, "dataDiNascita")),
-	  json_string_value (json_object_get (rit, "sesso")),
-	  json_string_value (json_object_get (rit, "cittadinanza")),
-	  json_string_value (json_object_get (rit, "indiMail")),
-	  json_string_value (json_object_get (rit, "indiMailIstituzionale")),
-	  json_integer_value (json_object_get (rit, "matricola")),
-	  json_string_value (json_object_get (rit, "facolta")),
-	  json_string_value (json_object_get (rit, "nomeCorso")),
-	  json_string_value (json_object_get (rit, "codCorso")),
-	  json_string_value (json_object_get (rit, "creditiTotali")),
-	  json_string_value (json_object_get (rit, "annoCorso")),
-	  json_string_value (json_object_get (rit, "tipoIscrizione")),
-	  json_string_value (json_object_get (rit, "primaIscr")),
-	  json_string_value (json_object_get (rit, "ultIscr")),
+	  STINFO_GET_STR (rit, "cognome"),
+	  STINFO_GET_STR (rit, "nome"),
+	  STINFO_GET_STR (rit, "codiceFiscale"),
+	  STINFO_GET_STR (rit, "dataDiNascita"),
+	  STINFO_GET_STR (rit, "sesso"),
+	  STINFO_GET_STR (rit, "cittadinanza"),
+	  STINFO_GET_STR (rit, "indiMail"),
+	  STINFO_GET_STR (rit, "indiMailIstituzionale"),
+	  STINFO_GET_INT (rit, "matricola"),
+	  STINFO_GET_STR (rit, "facolta"),
+	  STINFO_GET_STR (rit, "nomeCorso"),
+	  STINFO_GET_STR (rit, "codCorso"),
+	  STINFO_GET_STR (rit, "creditiTotali"),
+	  STINFO_GET_STR (rit, "annoCorso"),
+	  STINFO_GET_STR (rit, "tipoIscrizione"),
+	  STINFO_GET_STR (rit, "primaIscr"),
+	  STINFO_GET_STR (rit, "ultIscr"),
 	  json_is_true (json_object_get (rit, "isErasmus")) ? "yes" : "no");
 }
