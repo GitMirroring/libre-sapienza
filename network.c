@@ -82,15 +82,17 @@ empty_response (void)
 }
 
 
-/* make a login attempt with given id and password and return token */
-void
-attempt_login (const char *pass)
+/* make a login attempt with global student id and given password and update global authentication token.
+   return a status code. 1 for success and 0 for failure. the function prints error messages on stderr */
+int
+request_token (const char *pass)
 {
   struct curl_slist *headers;
   CURLcode ret;
   json_t *root, *esito, *flag_esito_j, *output;
   json_int_t flag_esito;
   json_error_t error;
+  int retval = 0;
   
   curl_easy_setopt (curl_handle, CURLOPT_URL, BASE_URL "/autenticazione");
 
@@ -109,14 +111,12 @@ attempt_login (const char *pass)
   response [0] = 0;
 
   curl_easy_setopt (curl_handle, CURLOPT_WRITEFUNCTION, write_callback);
-  
   ret = curl_easy_perform (curl_handle);
-  
   if (ret != CURLE_OK)
     {
       fprintf (stderr, _("curl_easy_perform() failed: %s\n"),
 	       curl_easy_strerror (ret));
-      exit (1);
+      return 0;
     }
 
   if (DEBUG)
@@ -130,51 +130,54 @@ attempt_login (const char *pass)
   if (!root)
     {
       fprintf (stderr, _("error: on line %d: %s\n"), error.line, error.text);
-      exit (1);
+      return 0;
     }
   switch (flag_esito)
     {
     case -6:
       fprintf (stderr, _("invalid student id or password\n"));
-      exit (1);
+      retval = 0;
       break;
     case -4:
       fprintf (stderr, _("user not enabled for Infostud service\n"));
-      exit (1);
+      retval = 0;
       break;
     case -2:
       fprintf (stderr, _("password expired\n"));
-      exit (1);
+      retval = 0;
       break;
     case -1:
       fprintf (stderr, _("invalid credentials\n"));
-      exit (1);
+      retval = 0;
       break;
     case 0:
       printf (_("login successful!\n"));
+      retval = 1;
       break;
     default:
       fprintf (stderr, _("i don't know what the hell is going on\n"));
-      exit (1);
+      retval = 0;
       break;
     }
 
   output = json_object_get (root, "output");
+  if (token)
+    {
+      free (token);
+      token = NULL;
+    }
   token = xmalloc (64);
   strncpy (token, json_string_value (output), 64);
 
   /* decrement reference counts */
   json_decref (root);
 
-  /* i'm not sure if these are needed, i don't fully understand jansson library memory allocation */
-  /*  json_decref (esito);
-      json_decref (flag_esito_j); 
-      json_decref (output); */
-  
   /* reset header and fields, plus free linked list of headers */
   curl_easy_setopt (curl_handle, CURLOPT_HTTPHEADER, NULL);
   curl_easy_setopt (curl_handle, CURLOPT_POSTFIELDS, NULL);
   curl_slist_free_all (headers);
+
+  return retval;
 }
 
 
@@ -183,7 +186,11 @@ int
 request_available_exams (void)
 {
   json_error_t error;
-  
+
+  if (available_exams)
+    {
+      json_decref (available_exams);
+    }
   snprintf (url_buffer, URL_BUFFER_SIZE, BASE_URL "/studente/%d/insegnamentisostenibili?ingresso=%s", studentid, token);
   perform_get_request (url_buffer);
   
@@ -201,7 +208,11 @@ int
 request_completed_exams (void)
 {
   json_error_t error;
-  
+
+  if (completed_exams)
+    {
+      json_decref (completed_exams);
+    }
   snprintf (url_buffer, URL_BUFFER_SIZE, BASE_URL "/studente/%d/esamiall?ingresso=%s", studentid, token);    
   perform_get_request (url_buffer);
   
@@ -220,6 +231,10 @@ request_active_reservations (void)
 {
   json_error_t error;
 
+  if (active_reservations)
+    {
+      json_decref (active_reservations);
+    }
   snprintf (url_buffer, URL_BUFFER_SIZE, BASE_URL "/studente/%d/prenotazioni?ingresso=%s", studentid, token);
   perform_get_request (url_buffer);
   
@@ -233,14 +248,64 @@ request_active_reservations (void)
 }
 
 
+/* request available dates for an exam, given the index number (starting from zero) into available_exams */
+int
+request_available_exam_dates (int index)
+{
+  json_error_t error;
+  char *modulecode;
+  char *coursecode;
+  char *academicyear;
+  json_t *rit, *esami, *ex;
+  
+  if (!student_info)
+    {
+      request_student_info ();
+    }
+  if (!available_exams)
+    {
+      request_available_exams ();
+    }
+  if (available_exam_dates)
+    {
+      json_decref (available_exam_dates);
+    }
+  
+  rit = json_object_get (available_exams, "ritorno");
+  esami = json_object_get (rit, "esami");
+  ex = json_array_get (esami, index);
+  
+  modulecode = json_string_value (json_object_get (ex, "codiceModuloDidattico"));
+  coursecode = json_string_value (json_object_get (ex, "codiceCorsoInsegnamento"));
+  
+  rit = json_object_get (student_info, "ritorno");
+  academicyear = json_string_value (json_object_get (rit, "annoCorso"));
+  
+  snprintf (url_buffer, URL_BUFFER_SIZE, BASE_URL "/appello/ricerca?ingresso=%s&tipoRicerca=%s&criterio=%s&codiceCorso=%s&annoAccaAuto=%s",
+	    token, 4, modulecode, coursecode, academicyear);
+  perform_get_request (url_buffer);
+  
+  available_exam_dates = json_loads (response, 0, &error);
+  if (!available_exam_dates)
+    {
+      fprintf (stderr, _("error: on line %d: %s\n"), error.line, error.text);
+      return 0;
+    }
+  return 1;
+}
+
+
 int
 request_student_info (void)
 {
   json_error_t error;
 
+  if (student_info)
+    {
+      json_decref (student_info);
+    }
   snprintf (url_buffer, URL_BUFFER_SIZE, BASE_URL "/studente/%d?ingresso=%s", studentid, token);
   perform_get_request (url_buffer);
-  
   student_info = json_loads (response, 0, &error);
   if (!student_info)
     {

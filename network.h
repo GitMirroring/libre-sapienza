@@ -51,8 +51,9 @@ size_t write_callback (char *ptr, size_t size, size_t nmemb, void *userdata);
 void empty_response (void);
 
 
-/* make a login attempt with given id and password and return authentication token */
-void attempt_login (const char *pass);
+/* make a login attempt with global student id and given password and update global authentication token.
+   return a status code. 1 for success and 0 for failure. the function prints error messages on stderr */
+int request_token (const char *pass);
 
 
 /* the following functions requests info to the server and return 1 on success and 0 on failure */
@@ -65,6 +66,10 @@ int request_completed_exams (void);
 
 
 int request_active_reservations (void);
+
+
+/* request available dates for an exam, given the index number (starting from zero) into available_exams */
+int request_available_exam_dates (int index);
 
 
 int request_student_info (void);

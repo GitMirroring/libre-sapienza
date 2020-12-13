@@ -36,7 +36,7 @@ extern int studentid;
 
 void print_version_and_exit (void);
 
-void print_help_and_exit (void);
+void print_help (void);
 
 void print_startup_message (void);
 

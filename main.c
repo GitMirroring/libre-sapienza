@@ -36,6 +36,8 @@
 #include "gettext.h"
 #define _(String) gettext (String)
   
+#include <readline/readline.h>
+
 #include "exam.h"
 #include "input.h"
 #include "main.h"
@@ -44,6 +46,8 @@
 #include "student.h"
 
 
+#define STREQ(a,b) (!strcmp(a,b))
+
 int studentid; /* student id of the current login */
 
 
@@ -51,12 +55,10 @@ int
 main (int argc, char *argv[])
 {
   const char *pass = NULL;
-  
-  //json_t *av_exams;
-  //struct exam_l *av_exams_list = NULL;
+  int exam_n;
 
   /* user choice in the main menu */
-  int choice = 0;
+  char *choice = NULL;
 
   /* initialize gettext for translation */
   setlocale (LC_ALL, "");
@@ -79,10 +81,8 @@ main (int argc, char *argv[])
   print_startup_message ();
   
   studentid = readline_int (_("student id: "));
-  
   pass = readline_password (_("password: "));
-  
-  attempt_login (pass);
+  request_token (pass);
 
   if (!token)
     {
@@ -90,41 +90,86 @@ main (int argc, char *argv[])
       exit (1);
     }
 
-  choice = prompt_and_read_user_action ();
-  while (choice != 7)
+  while (1)
     {
-      switch (choice)
+      if (choice)
+	free (choice);
+      choice = readline ("> ");
+
+      if (STREQ (choice, "h"))
 	{
-	case 1:
-	  /* try to load and print available exams */
-	  request_available_exams ();
-	  print_available_exams ();
-	  break;
-	case 2:
-	  request_completed_exams ();
-	  print_completed_exams ();
-	  break;
-	case 3:
-	  request_active_reservations ();
-	  print_active_reservations ();
-	  break;
-	case 4:
-	  request_student_info ();
-	  print_student_info ();
-	  break;
-	case 5:
-	  request_paid_taxes ();
-	  print_taxes_json (1);
-	  break;
-	case 6:
-	  request_unpaid_taxes ();
-	  print_taxes_json (0);
-	  break;
-	default:
-	  fprintf (stderr, _("not an option!\n\n"));
-	  break;
+	  print_help ();
+	  continue;
 	}
-      choice = prompt_and_read_user_action ();
+
+      if (STREQ (choice, "l"))
+	{
+	  studentid = readline_int (_("student id: "));
+	  pass = readline_password (_("password: "));
+	  request_token (pass);
+	  continue;
+	}
+      
+      if (STREQ (choice, "a") || STREQ (choice, "a!"))
+	{
+	  if (!available_exams || STREQ (choice, "a!"))
+	    request_available_exams ();
+	  print_available_exams ();
+	  continue;
+	}
+
+      if (STREQ (choice, "c") || STREQ (choice, "c!"))
+	{
+	  if (!completed_exams || STREQ (choice, "c!"))
+	    request_completed_exams ();
+	  print_completed_exams ();
+	  continue;
+	}
+
+      if (STREQ (choice, "r") || STREQ (choice, "r!"))
+	{
+	  if (!active_reservations || STREQ (choice, "r!"))
+	    request_active_reservations ();
+	  print_active_reservations ();
+	  continue;
+	}
+
+      if (STREQ (choice, "d") || STREQ (choice, "d!"))
+	{
+	  exam_n = readline_int ("exam: ");
+	  /* index provided by user starts by one, internal one starts from zero */
+	  request_available_exam_dates (exam_n - 1); 
+	  print_available_exam_dates ();
+	}
+      
+      if (STREQ (choice, "s") || STREQ (choice, "s!"))
+	{
+	  if (!student_info || STREQ (choice, "s!"))
+	    request_student_info ();
+	  print_student_info ();
+	  continue;
+	}
+
+      if (STREQ (choice, "t") || STREQ (choice, "t!"))
+	{
+	  if (!paid_taxes || STREQ (choice, "t!"))
+	    request_paid_taxes ();
+	  print_taxes_json (1);
+	  continue;
+	}
+
+      if (STREQ (choice, "u") || STREQ (choice, "u!"))
+	{
+	  if (!unpaid_taxes || STREQ (choice, "u!"))
+	    request_unpaid_taxes ();
+	  print_taxes_json (0);
+	  continue;
+	}
+
+      if (STREQ (choice, "q"))
+	break;
+      
+      fprintf (stderr, _("not an option!\n\n"));
     }
 
   printf (_("goodbye! exiting...\n"));
@@ -148,11 +193,27 @@ print_version_and_exit (void)
 
 
 void
-print_help_and_exit (void)
+print_help (void)
 {
-  printf (_("Report bugs to: monacoandrea94@gmail.com\n"
+  printf (_("Commands:\n\n"
+	    ""
+	    "q - quit\n"
+	    "h - print this help\n\n"
+	    ""
+	    "the following commands, when followed by !, request information from the server\n"
+	    "even if cache is available. use this feature wisely\n\n"
+	    ""
+	    "l - repeat login\n"
+	    "a - print available exams\n"
+	    "c - print completed exams\n"
+	    "r - print active reservations\n"
+	    "d - print available dates for an exam\n"
+	    "s - print student's info\n"
+	    "t - print paid taxes\n"
+	    "u - print unpaid taxes\n\n"
+	    ""
+	    "Report bugs to: monacoandrea94@gmail.com\n"
 	    "libre-sapienza home page: none!\n"));
-  exit (0);
 }
 
 
@@ -162,5 +223,5 @@ print_startup_message (void)
   printf (_("libre-sapienza  Copyright (C) 2020  Andrea G. Monaco\n"
 	    "This program comes with ABSOLUTELY NO WARRANTY; for details type `show w'.\n"
 	    "This is free software, and you are welcome to redistribute it\n"
-	    "under certain conditions; type `show c' for details.\n\n"));
+	    "under certain conditions; type 'c' for details.\n\n"));
 }

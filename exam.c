@@ -28,6 +28,15 @@
 #include "util.h"
 
 
+
+/* We keep all the following variables global, as a cache.
+   The request* functions download information from the server.
+   The caller of those functions should check that these variables 
+   are not null. If they aren't, and it still wants to query the 
+   server, for example because the user wants an update, then it should 
+   properly free them */
+
+
 /* list of available exams that you can register for */
 json_t *available_exams = NULL;
 
@@ -37,6 +46,8 @@ json_t *completed_exams = NULL;
 /* list of active reservations */
 json_t *active_reservations = NULL;
 
+/* list of available dates for a given exam */
+json_t *available_exam_dates = NULL;
 
 /* create a list of available exams from the json array sent by the server */
 struct exam_l *
@@ -159,3 +170,7 @@ void print_active_reservations (void)
 {
   print_exams_json (active_reservations);
 }
+
+
+void print_available_exam_dates (void)
+{}
