@@ -31,6 +31,16 @@
 #include "input.h"
 
 
+/* read string with line editing. the line must be freed */
+const char *
+readline_string (const char *prompt)
+{
+  char *str = NULL;
+  str = readline (prompt);
+  return str;
+}
+
+
 /* read password with disabled echo and using readline, showing a given prompt on the same line  */
 const char *
 readline_password (const char *prompt)
