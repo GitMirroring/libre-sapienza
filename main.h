@@ -25,7 +25,7 @@
 
 
 /* student id of the current login */
-extern int studentid;
+extern unsigned int studentid;
 
 
 void print_version_and_exit (void);

@@ -28,8 +28,8 @@
 const char *readline_password (const char *prompt);
 
 
-/* read an integer using readline, showing a given prompt on the same line */
-int readline_int (const char *prompt);
+/* read an unsigned integer using readline, showing a given prompt on the same line */
+unsigned int readline_uint (const char *prompt);
 
 
 /* print prompt and read user action */

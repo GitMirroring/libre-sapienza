@@ -48,7 +48,8 @@
 
 #define STREQ(a,b) (!strcmp(a,b))
 
-int studentid; /* student id of the current login */
+
+unsigned int studentid; /* student id of the current login */
 
 
 int
@@ -80,7 +81,7 @@ main (int argc, char *argv[])
 
   print_startup_message ();
   
-  studentid = readline_int (_("student id: "));
+  studentid = readline_uint (_("student id: "));
   pass = readline_password (_("password: "));
   request_token (pass);
 
@@ -103,7 +104,7 @@ main (int argc, char *argv[])
 
       else if (STREQ (choice, "l"))
 	{
-	  studentid = readline_int (_("student id: "));
+	  studentid = readline_uint (_("student id: "));
 	  pass = readline_password (_("password: "));
 	  request_token (pass);
 	}
@@ -131,7 +132,7 @@ main (int argc, char *argv[])
 
       else if (STREQ (choice, "d") || STREQ (choice, "d!"))
 	{
-	  exam_n = readline_int ("exam: ");
+	  exam_n = readline_uint ("exam: ");
 	  /* index provided by user starts by one, internal one starts from zero */
 	  request_available_exam_dates (exam_n - 1); 
 	  print_available_exam_dates ();

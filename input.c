@@ -67,9 +67,9 @@ readline_password (const char *prompt)
 }
 
 
-/* read an integer using readline, showing a given prompt on the same line */
-int
-readline_int (const char *prompt)
+/* read an unsigned integer using readline, showing a given prompt on the same line */
+unsigned int
+readline_uint (const char *prompt)
 {
   char *buff;
   int ret;
@@ -77,7 +77,7 @@ readline_int (const char *prompt)
   buff = readline (prompt);
 
   /* convert to integer */
-  ret = strtol (buff, NULL, 10);
+  ret = (unsigned int) strtol (buff, NULL, 10);
   
   free (buff);
   return ret;
@@ -96,5 +96,5 @@ prompt_and_read_user_action (void)
 	    "5 - print paid taxes\n"
 	    "6 - print unpaid taxes\n"
 	    "7 - exit\n\n"));
-  return readline_int ("> ");
+  return readline_uint ("> ");
 }
