@@ -17,7 +17,7 @@
 #
 
 AC_PREREQ([2.69])
-AC_INIT([libre-sapienza], [0.1], [monacoandrea94@gmail.com])
+AC_INIT([libre-sapienza], [0.1], [andrea.monaco@autistici.org])
 AC_CONFIG_SRCDIR([tax.h])
 AC_CONFIG_HEADERS([config.h])
 
