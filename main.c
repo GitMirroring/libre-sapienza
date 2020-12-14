@@ -68,7 +68,8 @@ main (int argc, char *argv[])
   
   if (curl_global_init (CURL_GLOBAL_ALL))
     {
-      fprintf (stderr, _("could not initialize libcurl\n"));
+      fprintf (stderr, _("could not initialize libcurl, which is the library used for network operations.\n"
+			 "please file a bug report\n"));
       exit (1);
     }
 
@@ -87,7 +88,7 @@ main (int argc, char *argv[])
 
   if (!token)
     {
-      fprintf (stderr, _("exiting...\n"));
+      fprintf (stderr, _("could not get authentication token. exiting...\n"));
       exit (1);
     }
 
