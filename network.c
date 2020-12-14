@@ -120,9 +120,10 @@ request_token (const char *pass)
       return 0;
     }
 
-  if (DEBUG)
-    printf ("%s\n", response);
-
+#ifdef DEBUG
+  printf ("%s\n", response);
+#endif
+  
   root = json_loads (response, 0, &error);
   esito = json_object_get (root, "esito");
   flag_esito_j = json_object_get (esito, "flagEsito");
@@ -356,10 +357,9 @@ perform_get_request (const char *url)
       return 0;
     }
 
-  if (PRINT_JSON)
-    {
-      fprintf (stderr, "%s\n", response);
-    }
+#ifdef DEBUG_PRINT_JSON
+  fprintf (stderr, "%s\n", response);
+#endif
   
   return 1;
 }

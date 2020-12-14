@@ -24,12 +24,6 @@
 #include "config.h"
 
 
-#define DEBUG 1
-
-/* print the full json responses to help debugging */
-#define PRINT_JSON 1
-
-
 /* student id of the current login */
 extern int studentid;
 
