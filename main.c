@@ -55,8 +55,9 @@ unsigned int studentid; /* student id of the current login */
 int
 main (int argc, char *argv[])
 {
-  const char *pass = NULL;
-  int exam_n;
+  const char *pass = NULL;  /* password */
+  int exam_n;               /* exam chosen by user */
+  CURLcode err;             /* error code by libcurl */
 
   /* user choice in the main menu */
   char *choice = NULL;
