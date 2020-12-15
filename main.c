@@ -93,6 +93,7 @@ main (int argc, char *argv[])
       exit (1);
     }
 
+  putchar ('\n');
   while (1)
     {
       if (choice)
@@ -216,8 +217,10 @@ print_help (void)
 void
 print_startup_message (void)
 {
-  printf (_("libre-sapienza  Copyright (C) 2020  Andrea G. Monaco\n"
-	    "This program comes with ABSOLUTELY NO WARRANTY; for details type `show w'.\n"
-	    "This is free software, and you are welcome to redistribute it\n"
-	    "under certain conditions; type 'c' for details.\n\n"));
+  printf (_("libre-sapienza, copyright (C) 2020  Andrea G. Monaco\n"
+	    "This program comes with ABSOLUTELY NO WARRANTY.\n"
+	    "This is free software released under the GNU GPL 3 or later.\n"
+	    "See the COPYING file for the full license.\n\n"
+	    ""
+	    "type h for help\n\n"));
 }
