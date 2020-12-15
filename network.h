@@ -35,8 +35,10 @@ extern char url_buffer []; /* buffer used to prepare the url */
 /* authentication token by the server */
 extern char *token; 
 
-/* libcurl object used for talking to the server */
+
+/* libcurl object used for all talking to the server */
 extern CURL *curl_handle; 
+
 
 extern char *response;    /* buffer for the body of http responses */
 extern size_t resp_s;     /* size of the response buffer */
@@ -52,7 +54,7 @@ void empty_response (void);
 
 
 /* make a login attempt with global student id and given password and update global authentication token.
-   return a status code. 1 for success and 0 for failure. the function prints error messages on stderr */
+   return a status code. 1 for success and meaningful token, 0 for failure. the function prints some error messages on stderr */
 int request_token (const char *pass);
 
 

@@ -42,7 +42,7 @@ char url_buffer [URL_BUFFER_SIZE]; /* buffer used to prepare the url */
 
 char *token; /* authentication token by the server */
 
-CURL *curl_handle; /* libcurl object used for talking to the server */
+CURL *curl_handle; /* libcurl object used for all talking to the server */
 
 char *response = NULL; /* buffer for the body of http responses */
 size_t resp_s = 0;     /* size of the response buffer */
@@ -84,7 +84,7 @@ empty_response (void)
 
 
 /* make a login attempt with global student id and given password and update global authentication token.
-   return a status code. 1 for success and 0 for failure. the function prints error messages on stderr */
+   return a status code. 1 for success and meaningful token, 0 for failure. the function prints some error messages on stderr */
 int
 request_token (const char *pass)
 {
@@ -106,10 +106,12 @@ request_token (const char *pass)
   curl_easy_setopt (curl_handle, CURLOPT_POSTFIELDS, url_buffer);
 
   /* prepare the response buffer */
-  response = xmalloc (2048);
+  /*response = xmalloc (2048);
   resp_s = 2048;
   resp_c = 0;
-  response [0] = 0;
+  response [0] = 0;*/
+
+  empty_response ();
 
   curl_easy_setopt (curl_handle, CURLOPT_WRITEFUNCTION, write_callback);
   ret = curl_easy_perform (curl_handle);
@@ -125,25 +127,38 @@ request_token (const char *pass)
 #endif
   
   root = json_loads (response, 0, &error);
-  esito = json_object_get (root, "esito");
-  flag_esito_j = json_object_get (esito, "flagEsito");
-  flag_esito = json_integer_value (flag_esito_j);
-  
   if (!root)
     {
       fprintf (stderr, _("error: on line %d: %s\n"), error.line, error.text);
       return 0;
     }
+  
+  esito = json_object_get (root, "esito");
+  if (!esito)
+    {
+      fprintf (stderr, _("server sent a response i can't understand. maybe the protocol changed?\n"));
+      return 0;
+    }
+  
+  flag_esito_j = json_object_get (esito, "flagEsito");
+  if (!flag_esito_j)
+    {
+      fprintf (stderr, _("server sent a response i can't understand. maybe the protocol changed?\n"));
+      return 0;
+    }
+    
+  flag_esito = json_integer_value (flag_esito_j);
+    
   switch (flag_esito)
     {
     case -6:
       fprintf (stderr, _("invalid student id or password\n"));
       retval = 0;
-      break;
+      goto clean_and_return;
     case -4:
       fprintf (stderr, _("user not enabled for Infostud service\n"));
       retval = 0;
-      break;
+      goto clean_and_return;
     case -2:
       fprintf (stderr, _("password expired\n"));
       retval = 0;
@@ -151,7 +166,7 @@ request_token (const char *pass)
     case -1:
       fprintf (stderr, _("invalid credentials\n"));
       retval = 0;
-      break;
+      goto clean_and_return;
     case 0:
       printf (_("login successful!\n"));
       retval = 1;
@@ -159,10 +174,16 @@ request_token (const char *pass)
     default:
       fprintf (stderr, _("i don't know what the hell is going on\n"));
       retval = 0;
-      break;
+      goto clean_and_return;
     }
 
   output = json_object_get (root, "output");
+  if (!output)
+    {
+      fprintf (stderr, _("server sent a response i can't understand. maybe the protocol changed?\n"));
+      return 0;
+    }
+  
   if (token)
     {
       free (token);
@@ -173,6 +194,8 @@ request_token (const char *pass)
 
   /* decrement reference counts */
   json_decref (root);
+
+ clean_and_return:
 
   /* reset header and fields, plus free linked list of headers */
   curl_easy_setopt (curl_handle, CURLOPT_HTTPHEADER, NULL);
