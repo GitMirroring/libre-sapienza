@@ -1,15 +1,15 @@
 # Italian translations for libre-sapienza package.
-# Copyright (C) 2020 THE libre-sapienza'S COPYRIGHT HOLDER
+# Copyright (C) 2020 Andrea G. Monaco
 # This file is distributed under the same license as the libre-sapienza package.
-# Andrea G. Monaco <monacoandrea94@gmail.com>, 2020.
+# Andrea G. Monaco <andrea.monaco@autistici.org>, 2020.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: libre-sapienza 0.1\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-12-12 14:34+0100\n"
-"PO-Revision-Date: 2020-12-12 14:39+0100\n"
-"Last-Translator: Andrea G. Monaco <monacoandrea94@gmail.com>\n"
+"Report-Msgid-Bugs-To: monacoandrea94@gmail.com\n"
+"POT-Creation-Date: 2020-12-15 18:29+0100\n"
+"PO-Revision-Date: 2020-12-15 19:11+0100\n"
+"Last-Translator: Andrea G. Monaco <andrea.monaco@autistici.org>\n"
 "Language-Team: Italian\n"
 "Language: it\n"
 "MIME-Version: 1.0\n"
@@ -17,75 +17,48 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: exam.c:108
+#: main.c:72
 #, c-format
 msgid ""
-"%2d - %s\n"
-"      %d cfu\n"
-"      %s\n"
-"\n"
+"could not initialize libcurl, which is the library used for network "
+"operations.\n"
+"please file a bug report\n"
 msgstr ""
+"impossibile inizializzare libcurl, che è la libreria usata per le "
+"operazioni di rete.\n"
+"per favore manda un report del bug\n"
 
-#: exam.c:128
-#, c-format
-msgid ""
-"%2d - %s\n"
-"      %.1f cfu\n"
-"      %s\n"
-"\n"
-msgstr ""
-
-#: input.c:81
-#, c-format
-msgid ""
-"\n"
-"***\n"
-"1 - print available exams\n"
-"2 - print completed exams\n"
-"3 - print active reservations\n"
-"4 - print student info\n"
-"5 - print paid taxes\n"
-"6 - print unpaid taxes\n"
-"7 - exit\n"
-"\n"
-msgstr ""
-
-#: main.c:68
-#, c-format
-msgid "could not initialize libcurl\n"
-msgstr ""
-
-#: main.c:75
+#: main.c:80
 #, c-format
 msgid "could not create libcurl handle\n"
-msgstr ""
+msgstr "impossibile creare l'handle di libcurl\n"
 
-#: main.c:81
+#: main.c:86 main.c:110
 msgid "student id: "
-msgstr ""
+msgstr "matricola: "
 
-#: main.c:83
+#: main.c:87 main.c:111
 msgid "password: "
-msgstr ""
+msgstr "password: "
 
-#: main.c:89
+#: main.c:92
 #, c-format
-msgid "exiting...\n"
-msgstr ""
+msgid "could not get authentication token. exiting...\n"
+msgstr "impossibile ottenere il token di autenticazione. uscita...\n"
 
-#: main.c:124
+#: main.c:169
 #, c-format
 msgid ""
 "not an option!\n"
 "\n"
-msgstr ""
+msgstr "non è un'opzione!\n\n"
 
-#: main.c:130
+#: main.c:172
 #, c-format
 msgid "goodbye! exiting...\n"
-msgstr ""
+msgstr "a presto! uscita...\n"
 
-#: main.c:140
+#: main.c:182
 #, c-format
 msgid ""
 "libre-sapienza 0.1\n"
@@ -96,70 +69,70 @@ msgid ""
 "There is NO WARRANTY, to the extent permitted by law.\n"
 msgstr ""
 
-#: main.c:153
+#: main.c:195
 #, c-format
 msgid ""
-"Report bugs to: monacoandrea94@gmail.com\n"
+"Commands:\n"
+"\n"
+"q - quit\n"
+"h - print this help\n"
+"\n"
+"the following commands, when followed by !, request information from the "
+"server\n"
+"even if cache is available. use this feature wisely\n"
+"\n"
+"l - repeat login\n"
+"a - print available exams\n"
+"c - print completed exams\n"
+"r - print active reservations\n"
+"d - print available dates for an exam\n"
+"s - print student's info\n"
+"t - print paid taxes\n"
+"u - print unpaid taxes\n"
+"\n"
+"Report bugs to: andrea.monaco@autistici.org\n"
 "libre-sapienza home page: none!\n"
 msgstr ""
+"Comandi:\n"
+"\n"
+"q - chiudi\n"
+"h - mostra questo aiuto\n"
+"\n"
+"i comandi seguiti, se seguiti da !, richiedono l'informazione dal server\n"
+"anche se la cache è disponibile. usare con saggezza\n"
+"\n"
+"l - ripeti login\n"
+"a - mostra esami disponibili\n"
+"c - mostra esami completati\n"
+"r - mostra prenotazioni attive\n"
+"d - mostra date disponibili per un esame\n"
+"s - mostra informazioni studente\n"
+"t - mostra tasse pagate\n"
+"u - mostra tasse non pagate\n"
+"\n"
+"Riporta i bug a: andrea.monaco@autistici.org\n"
+"home page di libre-sapienza: nessuna!\n"
 
-#: main.c:162
+#: main.c:220
 #, c-format
 msgid ""
-"libre-sapienza  Copyright (C) 2020  Andrea G. Monaco\n"
-"This program comes with ABSOLUTELY NO WARRANTY; for details type `show w'.\n"
-"This is free software, and you are welcome to redistribute it\n"
-"under certain conditions; type `show c' for details.\n"
+"libre-sapienza, copyright (C) 2020  Andrea G. Monaco\n"
+"This program comes with ABSOLUTELY NO WARRANTY.\n"
+"This is free software released under the GNU GPL 3 or later.\n"
+"See the COPYING file for the full license.\n"
+"\n"
+"type h for help\n"
 "\n"
 msgstr ""
+"libre-sapienza, copyright (C) 2020 Andrea G. Monaco\n"
+"Questo programma è assolutamente PRIVO DI GARANZIA.\n"
+"È software libero rilasciato sotto la licenza GNU GPL 3 o successiva.\n"
+"La licenza completa è sul file COPYING.\n"
+"\n"
+"digita h per la guida\n"
+"\n"
 
-#: network.c:65 util.c:35
-#, c-format
-msgid "memory exhausted!\n"
-msgstr ""
-
-#: network.c:117 network.c:287
-#, c-format
-msgid "curl_easy_perform() failed: %s\n"
-msgstr ""
-
-#: network.c:132 network.c:193 network.c:211 network.c:229 network.c:247
-#: network.c:265 tax.c:53 tax.c:72
-#, c-format
-msgid "error: on line %d: %s\n"
-msgstr ""
-
-#: network.c:138
-#, c-format
-msgid "invalid student id or password\n"
-msgstr ""
-
-#: network.c:142
-#, c-format
-msgid "user not enabled for Infostud service\n"
-msgstr ""
-
-#: network.c:146
-#, c-format
-msgid "password expired\n"
-msgstr ""
-
-#: network.c:150
-#, c-format
-msgid "invalid credentials\n"
-msgstr ""
-
-#: network.c:154
-#, c-format
-msgid "login successful!\n"
-msgstr ""
-
-#: network.c:157
-#, c-format
-msgid "i don't know what the hell is going on\n"
-msgstr ""
-
-#: student.c:39
+#: student.c:45
 #, c-format
 msgid ""
 "%s %s\n"
@@ -183,8 +156,34 @@ msgid ""
 "erasmus student: %s\n"
 "\n"
 msgstr ""
+"%s %s\n"
+"\n"
+"codice fiscale %s\n"
+"data di nascita %s\n"
+"genere %s\n"
+"cittadinanza %s\n"
+"indirizzo mail %s\n"
+"indirizzo mail istituzionale %s\n"
+"\n"
+"matricola %lld\n"
+"facoltà %s\n"
+"corso %s (codice %s)\n"
+"crediti totali %s\n"
+"anno di corso %s\n"
+"%s\n"
+"prima iscrizione %s\n"
+"ultima iscrizione %s\n"
+"\n"
+"studente erasmus: %s\n"
+"\n"
 
-#: tax.c:96
+#: tax.c:54 tax.c:73 network.c:134 network.c:202 network.c:224 network.c:246
+#: network.c:294 network.c:315 network.c:333
+#, c-format
+msgid "error: on line %d: %s\n"
+msgstr "errore: sulla riga %d: %s\n"
+
+#: tax.c:97
 #, c-format
 msgid ""
 "%2d - code %s\n"
@@ -192,19 +191,137 @@ msgid ""
 "      %s\n"
 "      year %lld\n"
 msgstr ""
+"%2d - codice %s\n"
+"      corso %s\n"
+"      anno %lld\n"
 
-#: tax.c:105
+#: tax.c:106
 #, c-format
 msgid ""
 "      %s € paid\n"
 "      paid on %s\n"
 "\n"
 msgstr ""
+"\n"
+"      %s € pagati\n"
+"      pagati in data %s\n"
+"\n"
 
-#: tax.c:110
+#: tax.c:111
 #, c-format
 msgid ""
 "      %s € due\n"
 "      deadline %s\n"
 "\n"
 msgstr ""
+"\n"
+"      %s € dovuti\n"
+"      scadenza %s\n"
+"\n"
+
+#: exam.c:120
+#, c-format
+msgid ""
+"%2d - %s\n"
+"      %d cfu\n"
+"      %s\n"
+"\n"
+msgstr ""
+"%2d - %s\n"
+"      %d cfu\n"
+"      %s\n"
+"\n"
+
+#: exam.c:140
+#, c-format
+msgid ""
+"%2d - %s\n"
+"      %.1f cfu\n"
+"      %s\n"
+"\n"
+msgstr ""
+"%2d - %s\n"
+"      %.1f cfu\n"
+"      %s\n"
+"\n"
+
+#: exam.c:188
+#, c-format
+msgid ""
+"%s, %.1f cfus\n"
+"\n"
+msgstr "%s, %.1f cfu\n\n"
+
+#: exam.c:193
+#, c-format
+msgid ""
+"%2d - %lld\n"
+"      channel %s\n"
+"      teacher %s\n"
+"      date %s\n"
+"      reservable between %s and %s\n"
+"      notes: %s\n"
+"\n"
+msgstr ""
+"%2d - %lld\n"
+"      canale %s\n"
+"      docente %s\n"
+"      data %s\n"
+"      prenotabile tra %s e %s\n"
+"      note: %s\n"
+"\n"
+
+#: input.c:91
+#, c-format
+msgid ""
+"\n"
+"***\n"
+"1 - print available exams\n"
+"2 - print completed exams\n"
+"3 - print active reservations\n"
+"4 - print student info\n"
+"5 - print paid taxes\n"
+"6 - print unpaid taxes\n"
+"7 - exit\n"
+"\n"
+msgstr ""
+
+#: network.c:65 util.c:35
+#, c-format
+msgid "memory exhausted!\n"
+msgstr "memoria esaurita!\n"
+
+#: network.c:118 network.c:355
+#, c-format
+msgid "curl_easy_perform() failed: %s\n"
+msgstr "curl_easy_perform() fallito: %s\n"
+
+#: network.c:140
+#, c-format
+msgid "invalid student id or password\n"
+msgstr "matricola o password non valida\n"
+
+#: network.c:144
+#, c-format
+msgid "user not enabled for Infostud service\n"
+msgstr "utente non abilitato per il servizio Infostud\n"
+
+#: network.c:148
+#, c-format
+msgid "password expired\n"
+msgstr "password scaduta\n"
+
+#: network.c:152
+#, c-format
+msgid "invalid credentials\n"
+msgstr "credenziali non valide\n"
+
+#: network.c:156
+#, c-format
+msgid "login successful!\n"
+msgstr "login riuscito!\n"
+
+#: network.c:160
+#, c-format
+msgid "i don't know what the hell is going on\n"
+msgstr "non so cosa diavolo stia succedendo\n"
