@@ -122,7 +122,7 @@ request_token (const char *pass)
       return 0;
     }
 
-#ifdef DEBUG
+#ifdef DEBUG_PRINT_JSON
   printf ("%s\n", response);
 #endif
   
