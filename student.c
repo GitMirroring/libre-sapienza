@@ -41,12 +41,20 @@ void
 print_student_info (void)
 {
   json_t *rit = json_object_get (student_info, "ritorno");
+  char name [100];
 
+  /* properly handle the alias career */
+  if (strcmp ("N", STINFO_GET_STR (rit, "isAlias")))
+    strncpy (name, STINFO_GET_STR (rit, "aliasNome"), 100);
+  else
+    strncpy (name, STINFO_GET_STR (rit, "nome"), 100);
+  
   printf (_("%s %s\n\n"
 	    
 	    "fiscal code %s\n"
 	    "date of birth %s\n"
 	    "gender %s\n"
+	    "alias career %s\n"
 	    "citizenship %s\n"
 	    "mail address %s\n"
 	    "institutional mail address %s\n\n"
@@ -62,10 +70,11 @@ print_student_info (void)
 
 	    "erasmus student: %s\n\n"),
 	  STINFO_GET_STR (rit, "cognome"),
-	  STINFO_GET_STR (rit, "nome"),
+	  name,
 	  STINFO_GET_STR (rit, "codiceFiscale"),
 	  STINFO_GET_STR (rit, "dataDiNascita"),
 	  STINFO_GET_STR (rit, "sesso"),
+	  STINFO_GET_STR (rit, "isAlias"),
 	  STINFO_GET_STR (rit, "cittadinanza"),
 	  STINFO_GET_STR (rit, "indiMail"),
 	  STINFO_GET_STR (rit, "indiMailIstituzionale"),
