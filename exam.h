@@ -35,7 +35,7 @@ extern json_t *completed_exams;
 /* list of active reservations */
 extern json_t *active_reservations;
 
-/* list of available dates for a given exam */
+/* list of available dates for a single given exam */
 extern json_t *available_exam_dates;
 
 

@@ -46,7 +46,7 @@ json_t *completed_exams = NULL;
 /* list of active reservations */
 json_t *active_reservations = NULL;
 
-/* list of available dates for a given exam */
+/* list of available dates for a single given exam */
 json_t *available_exam_dates = NULL;
 
 
