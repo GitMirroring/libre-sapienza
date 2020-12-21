@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libre-sapienza 0.1\n"
 "Report-Msgid-Bugs-To: monacoandrea94@gmail.com\n"
-"POT-Creation-Date: 2020-12-15 18:29+0100\n"
+"POT-Creation-Date: 2020-12-21 22:45+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: main.c:72
+#: main.c:73
 #, c-format
 msgid ""
 "could not initialize libcurl, which is the library used for network "
@@ -25,37 +25,46 @@ msgid ""
 "please file a bug report\n"
 msgstr ""
 
-#: main.c:80
+#: main.c:81
 #, c-format
 msgid "could not create libcurl handle\n"
 msgstr ""
 
-#: main.c:86 main.c:110
+#: main.c:87 main.c:111
 msgid "student id: "
 msgstr ""
 
-#: main.c:87 main.c:111
+#: main.c:88 main.c:112
 msgid "password: "
 msgstr ""
 
-#: main.c:92
+#: main.c:93
 #, c-format
 msgid "could not get authentication token. exiting...\n"
 msgstr ""
 
-#: main.c:169
+#: main.c:125
+#, c-format
+msgid "exam (1-%d, or 0 to quit): "
+msgstr ""
+
+#: main.c:133
+msgid "session: "
+msgstr ""
+
+#: main.c:183
 #, c-format
 msgid ""
 "not an option!\n"
 "\n"
 msgstr ""
 
-#: main.c:172
+#: main.c:186
 #, c-format
 msgid "goodbye! exiting...\n"
 msgstr ""
 
-#: main.c:182
+#: main.c:196
 #, c-format
 msgid ""
 "libre-sapienza 0.1\n"
@@ -66,13 +75,15 @@ msgid ""
 "There is NO WARRANTY, to the extent permitted by law.\n"
 msgstr ""
 
-#: main.c:195
+#: main.c:209
 #, c-format
 msgid ""
 "Commands:\n"
 "\n"
 "q - quit\n"
 "h - print this help\n"
+"\n"
+"p - reserve exam\n"
 "\n"
 "the following commands, when followed by !, request information from the "
 "server\n"
@@ -82,16 +93,16 @@ msgid ""
 "a - print available exams\n"
 "c - print completed exams\n"
 "r - print active reservations\n"
-"d - print available dates for an exam\n"
 "s - print student's info\n"
 "t - print paid taxes\n"
 "u - print unpaid taxes\n"
 "\n"
 "Report bugs to: andrea.monaco@autistici.org\n"
 "libre-sapienza home page: none!\n"
+"\n"
 msgstr ""
 
-#: main.c:220
+#: main.c:234
 #, c-format
 msgid ""
 "libre-sapienza, copyright (C) 2020  Andrea G. Monaco\n"
@@ -103,7 +114,7 @@ msgid ""
 "\n"
 msgstr ""
 
-#: student.c:45
+#: student.c:52
 #, c-format
 msgid ""
 "%s %s\n"
@@ -111,6 +122,7 @@ msgid ""
 "fiscal code %s\n"
 "date of birth %s\n"
 "gender %s\n"
+"alias career %s\n"
 "citizenship %s\n"
 "mail address %s\n"
 "institutional mail address %s\n"
@@ -128,8 +140,8 @@ msgid ""
 "\n"
 msgstr ""
 
-#: tax.c:54 tax.c:73 network.c:134 network.c:202 network.c:224 network.c:246
-#: network.c:294 network.c:315 network.c:333
+#: tax.c:54 tax.c:73 network.c:132 network.c:226 network.c:249 network.c:272
+#: network.c:321 network.c:369 network.c:387
 #, c-format
 msgid "error: on line %d: %s\n"
 msgstr ""
@@ -177,14 +189,38 @@ msgid ""
 "\n"
 msgstr ""
 
-#: exam.c:188
+#: exam.c:157
+#, c-format
+msgid ""
+"exam plan is approved\n"
+"\n"
+msgstr ""
+
+#: exam.c:159
+#, c-format
+msgid ""
+"there's no approved exam plan\n"
+"\n"
+msgstr ""
+
+#: exam.c:174
+#, c-format
+msgid "%2d - %s, %.1f cfus, %s\n"
+msgstr ""
+
+#: exam.c:180
+#, c-format
+msgid "there is no exam\n"
+msgstr ""
+
+#: exam.c:213
 #, c-format
 msgid ""
 "%s, %.1f cfus\n"
 "\n"
 msgstr ""
 
-#: exam.c:193
+#: exam.c:218
 #, c-format
 msgid ""
 "%2d - %lld\n"
@@ -216,37 +252,43 @@ msgstr ""
 msgid "memory exhausted!\n"
 msgstr ""
 
-#: network.c:118 network.c:355
+#: network.c:120 network.c:409
 #, c-format
 msgid "curl_easy_perform() failed: %s\n"
 msgstr ""
 
-#: network.c:140
+#: network.c:139 network.c:146 network.c:183
+#, c-format
+msgid ""
+"server sent a response i can't understand. maybe the protocol changed?\n"
+msgstr ""
+
+#: network.c:155
 #, c-format
 msgid "invalid student id or password\n"
 msgstr ""
 
-#: network.c:144
+#: network.c:159
 #, c-format
 msgid "user not enabled for Infostud service\n"
 msgstr ""
 
-#: network.c:148
+#: network.c:163
 #, c-format
 msgid "password expired\n"
 msgstr ""
 
-#: network.c:152
+#: network.c:167
 #, c-format
 msgid "invalid credentials\n"
 msgstr ""
 
-#: network.c:156
+#: network.c:171
 #, c-format
 msgid "login successful!\n"
 msgstr ""
 
-#: network.c:160
+#: network.c:175
 #, c-format
 msgid "i don't know what the hell is going on\n"
 msgstr ""
