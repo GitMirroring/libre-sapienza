@@ -111,6 +111,35 @@ main (int argc, char *argv[])
 	  pass = readline_password (_("password: "));
 	  request_token (pass);
 	}
+
+      else if (STREQ (choice, "p"))
+	{
+	  if (!available_exams)
+	    request_available_exams ();
+	  
+	  print_available_exams_briefly ();
+
+	  char prompt [64];
+	  int exam_total = json_array_size (json_object_get (json_object_get (available_exams, "ritorno"), "esami"));
+	  snprintf (prompt, 64, _("exam (1-%d, or 0 to cancel): "), exam_total); 
+	  exam_n = readline_uint (prompt);
+	  if (!exam_n)
+	    continue;
+	  
+	  /* index provided by user starts by one, internal one starts from zero */
+	  request_available_exam_dates (exam_n - 1); 
+	  print_available_exam_dates ();
+	  int session_total = json_array_size (json_object_get (json_object_get (available_exam_dates, "ritorno"), "appelli"));
+	  if (!session_total)
+	    continue;
+	  
+	  snprintf (prompt, 64, _("session (1-%d, or 0 to cancel): "), session_total);
+	  sess_n = readline_uint (prompt);
+	  if (!sess_n)
+	    continue;
+	  
+	  print_given_exam_date (exam_n - 1, sess_n - 1);
+	}
       
       else if (STREQ (choice, "a") || STREQ (choice, "a!"))
 	{
@@ -133,17 +162,6 @@ main (int argc, char *argv[])
 	  print_active_reservations ();
 	}
 
-      else if (STREQ (choice, "p") || STREQ (choice, "p!"))
-	{
-	  exam_n = readline_uint ("exam: ");
-	  /* index provided by user starts by one, internal one starts from zero */
-	  request_available_exam_dates (exam_n - 1); 
-	  print_available_exam_dates ();
-	  sess_n = readline_uint ("session: ");
-	  print_given_exam_date (exam_n, sess_n);
-	  
-	}
-      
       else if (STREQ (choice, "s") || STREQ (choice, "s!"))
 	{
 	  if (!student_info || STREQ (choice, "s!"))
