@@ -213,7 +213,7 @@ print_help (void)
 	    "u - print unpaid taxes\n\n"
 	    ""
 	    "Report bugs to: andrea.monaco@autistici.org\n"
-	    "libre-sapienza home page: none!\n\n"));
+	    "libre-sapienza home page: https://www.nongnu.org/libre-sapienza\n\n"));
 }
 
 
