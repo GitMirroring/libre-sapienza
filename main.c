@@ -58,7 +58,6 @@ main (int argc, char *argv[])
   const char *pass = NULL;  /* password */
   unsigned int exam_n;               /* exam chosen by user */
   unsigned int sess_n;               /* session chosen by user during reservation */
-  CURLcode err;             /* error code by libcurl */
 
   /* user choice in the main menu */
   char *choice = NULL;
