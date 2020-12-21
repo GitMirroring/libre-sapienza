@@ -26,7 +26,7 @@
 
 #include "exam.h"
 #include "util.h"
-
+#include "network.h"
 
 
 /* We keep all the following variables global, as a cache.
@@ -236,5 +236,6 @@ print_available_exam_dates (void)
 void
 print_given_exam_date (int exam_n, int sess_n)
 {
-
+  if (!available_exams)
+    request_available_exams ();
 }
