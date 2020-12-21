@@ -215,6 +215,7 @@ request_available_exams (void)
   if (available_exams)
     {
       json_decref (available_exams);
+      available_exams = NULL;
     }
   snprintf (url_buffer, URL_BUFFER_SIZE, BASE_URL "/studente/%d/insegnamentisostenibili?ingresso=%s", studentid, token);
   perform_get_request (url_buffer);
@@ -237,6 +238,7 @@ request_completed_exams (void)
   if (completed_exams)
     {
       json_decref (completed_exams);
+      completed_exams = NULL;
     }
   snprintf (url_buffer, URL_BUFFER_SIZE, BASE_URL "/studente/%d/esamiall?ingresso=%s", studentid, token);    
   perform_get_request (url_buffer);
@@ -259,6 +261,7 @@ request_active_reservations (void)
   if (active_reservations)
     {
       json_decref (active_reservations);
+      active_reservations = NULL;
     }
   snprintf (url_buffer, URL_BUFFER_SIZE, BASE_URL "/studente/%d/prenotazioni?ingresso=%s", studentid, token);
   perform_get_request (url_buffer);
@@ -294,6 +297,7 @@ request_available_exam_dates (int index)
   if (available_exam_dates)
     {
       json_decref (available_exam_dates);
+      available_exam_dates = NULL;
     }
   
   rit = json_object_get (available_exams, "ritorno");
@@ -355,6 +359,7 @@ request_student_info (void)
   if (student_info)
     {
       json_decref (student_info);
+      student_info = NULL;
     }
   snprintf (url_buffer, URL_BUFFER_SIZE, BASE_URL "/studente/%d?ingresso=%s", studentid, token);
   perform_get_request (url_buffer);
