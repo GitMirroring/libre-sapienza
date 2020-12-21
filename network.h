@@ -74,6 +74,10 @@ int request_active_reservations (void);
 int request_available_exam_dates (int index);
 
 
+/* try to reserve exam, taking the index in the session array */
+int reserve_exam (int sess_n);
+
+
 int request_student_info (void);
 
 
