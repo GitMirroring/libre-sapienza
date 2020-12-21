@@ -38,7 +38,7 @@
 #include "student.h"
 
 
-char url_buffer [URL_BUFFER_SIZE]; /* buffer used to prepare the url */
+char url_buffer [URL_BUFFER_SIZE]; /* buffer used to prepare the url for each call */
 
 char *token; /* authentication token by the server */
 

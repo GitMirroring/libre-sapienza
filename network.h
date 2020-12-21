@@ -26,11 +26,12 @@
 #include <curl/curl.h>
 
 
+/* base address to make calls to the server */
 #define BASE_URL "https://www.studenti.uniroma1.it/phoenixws"
 
 #define URL_BUFFER_SIZE 256
 
-extern char url_buffer []; /* buffer used to prepare the url */
+extern char url_buffer []; /* buffer used to prepare the url for each call */
 
 /* authentication token by the server */
 extern char *token; 
