@@ -321,6 +321,32 @@ request_available_exam_dates (int index)
 }
 
 
+/* try to reserve exam, taking the index in the session array */
+int
+reserve_exam (int sess_n)
+{
+  int cod_verbale;
+  int cod_appello;
+  const char *cod_corso;
+  json_t *rit, *appelli, *appello;
+
+  rit = json_object_get (available_exam_dates, "ritorno");
+  appelli = json_object_get (rit, "appelli");
+  appello = json_array_get (appelli, sess_n);
+  
+  cod_verbale = json_integer_value (json_object_get (appello, "codIdenVerb"));
+  cod_appello = json_integer_value (json_object_get (appello, "codAppe"));
+  cod_corso = json_string_value (json_object_get (appello, "codCorsoStud"));
+  
+  snprintf (url_buffer, URL_BUFFER_SIZE, BASE_URL "/prenotazione/%d/%d/%s/0/?ingresso=%s",
+	    cod_verbale, cod_appello, cod_corso, token);
+
+  perform_get_request (url_buffer);
+
+  return 0;
+}
+
+
 int
 request_student_info (void)
 {
