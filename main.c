@@ -134,12 +134,15 @@ main (int argc, char *argv[])
 	  print_active_reservations ();
 	}
 
-      else if (STREQ (choice, "d") || STREQ (choice, "d!"))
+      else if (STREQ (choice, "p") || STREQ (choice, "p!"))
 	{
 	  exam_n = readline_uint ("exam: ");
 	  /* index provided by user starts by one, internal one starts from zero */
 	  request_available_exam_dates (exam_n - 1); 
 	  print_available_exam_dates ();
+	  sess_n = readline_uint ("session: ");
+	  print_given_exam_date (exam_n, sess_n);
+	  
 	}
       
       else if (STREQ (choice, "s") || STREQ (choice, "s!"))
@@ -198,6 +201,7 @@ print_help (void)
 	    "q - quit\n"
 	    "h - print this help\n\n"
 	    ""
+	    "p - reserve exam\n\n"
 	    "the following commands, when followed by !, request information from the server\n"
 	    "even if cache is available. use this feature wisely\n\n"
 	    ""
@@ -205,7 +209,6 @@ print_help (void)
 	    "a - print available exams\n"
 	    "c - print completed exams\n"
 	    "r - print active reservations\n"
-	    "d - print available dates for an exam\n"
 	    "s - print student's info\n"
 	    "t - print paid taxes\n"
 	    "u - print unpaid taxes\n\n"
