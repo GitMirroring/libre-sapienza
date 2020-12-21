@@ -6,7 +6,11 @@ notice and this notice are preserved.  This file is offered as-is,
 without any warranty.
 
 
-***
+*****
+
+
+INSTALLATION
+
 
 libre-sapienza is a tool to access and operate the InfoStud service
 for Sapienza University students.
@@ -37,7 +41,22 @@ and you can find it in the same directory.
 Please report bugs, suggestions and patches to monacoandrea94@gmail.com
 
 
-***
+DEBUG
+
+
+Define the macro DEBUG_PRINT_JSON to print every JSON response from the
+server, which is very useful for debugging.
+The macro DEBUG prints other diagnostic messages.
+
+To include debug symbols in the executable, as usual add the proper option
+to the compiler when invoking make, for example "-g -O0" for gcc.
+
+
+*****
+
+
+INSTALLAZIONE
+
 
 libre-sapienza è uno strumento per accedere e utilizzare il servizio
 InfoStud per studenti dell'Università Sapienza.
@@ -69,3 +88,15 @@ nella cartella top del sorgente. L'eseguibile si chiama libre-sapienza
 e si trova nella stessa cartella.
 
 Per favore riporta bug, suggerimenti e patch a monacoandrea94@gmail.com
+
+
+DEBUG
+
+
+Definisci la macro DEBUG_PRINT_JSON per stampare tutte le risposte in JSON
+dal server, che è molto utile per il debugging.
+La macro DEBUG stampa altri messaggi diagnostici.
+
+Per includere i simboli di debugging nel file eseguibile, come sempre aggiungi
+le opzioni pertinenti al compilatore quando invochi make, ad esempio "-g -O0"
+per gcc.
