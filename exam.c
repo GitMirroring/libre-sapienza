@@ -154,9 +154,9 @@ void print_available_exams (void)
 {
   print_exams_json (available_exams);
   if (json_is_true (json_object_get (available_exams, "pdSApprovato")))
-    printf ("exam plan is approved\n\n");
+    printf (_("exam plan is approved\n\n"));
   else
-    printf ("there's no approved exam plan\n\n");
+    printf (_("there's no approved exam plan\n\n"));
 
 }
 
@@ -171,13 +171,15 @@ void print_available_exams_briefly (void)
   
   for (i = 0, x = json_array_get (esami, 0); x; x = json_array_get (esami, ++i))
     {
-      printf (_("%2d - %s, %s cfus, %s\n"),
+      printf (_("%2d - %s, %.1f cfus, %s\n"),
 	      i+1, json_string_value (json_object_get (x, "descrizione")),
 	      json_real_value (json_object_get (x, "cfu")),
 	      json_string_value (json_object_get (x, "ssd")));
     }
   if (i==0)
-    printf ("there is no exam\n");
+    printf (_("there is no exam\n"));
+
+  putchar ('\n');
 }
 
 
@@ -228,7 +230,7 @@ print_available_exam_dates (void)
 	      json_string_value (json_object_get (x, "note")));
     }
   if (i==0)
-    printf ("there is no exam\n");
+    printf (_("there is no session available\n"));
 }
 
 
