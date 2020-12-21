@@ -161,19 +161,43 @@ void print_available_exams (void)
 }
 
 
-void print_completed_exams (void)
+void print_available_exams_briefly (void)
+{
+  json_t *rit = json_object_get (available_exams, "ritorno");
+  json_t *esami = json_object_get (rit, "esami");
+
+  json_t *x;
+  int i;
+  
+  for (i = 0, x = json_array_get (esami, 0); x; x = json_array_get (esami, ++i))
+    {
+      printf (_("%2d - %s, %s cfus, %s\n"
+	      i+1, json_string_value (json_object_get (x, "descrizione")),
+	      json_real_value (json_object_get (x, "cfu")),
+	      json_string_value (json_object_get (x, "ssd")));
+
+    }
+  if (i==0)
+    printf ("there is no exam\n");
+}
+
+
+void
+print_completed_exams (void)
 {
   print_exams_json (completed_exams);
 }
 
 
-void print_active_reservations (void)
+void
+print_active_reservations (void)
 {
   print_exams_json (active_reservations);
 }
 
 
-void print_available_exam_dates (void)
+void
+print_available_exam_dates (void)
 {
   json_t *rit = json_object_get (available_exam_dates, "ritorno");
   json_t *appelli = json_object_get (rit, "appelli");
@@ -206,4 +230,12 @@ void print_available_exam_dates (void)
     }
   if (i==0)
     printf ("there is no exam\n");
+}
+
+
+/* print information about a single exam date that can be reserved */
+void
+print_given_exam_date (int exam_n, int sess_n)
+{
+
 }

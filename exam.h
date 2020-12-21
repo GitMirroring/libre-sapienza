@@ -72,6 +72,9 @@ void print_exams_json (const json_t *ex);
 void print_available_exams (void);
 
 
+void print_available_exams_briefly (void);
+
+
 void print_completed_exams (void);
 
 
@@ -80,6 +83,9 @@ void print_active_reservations (void);
 
 void print_available_exam_dates (void);
 
+
+/* print information about a single exam date that can be reserved */
+void print_given_exam_date (int exam_n, int sess_n);
 
   
 #endif /* EXAM_H */
