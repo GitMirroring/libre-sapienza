@@ -19,11 +19,6 @@
 
 #include "config.h"
 
-
-#define BUFFER_LENGTH   1024
-#define TOKEN_LENGTH    512
-
-
 #include <stdio.h>
 #include <unistd.h>
 #include <stdlib.h>
