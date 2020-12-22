@@ -118,22 +118,34 @@ main (int argc, char *argv[])
 	  int exam_total = json_array_size (json_object_get (json_object_get (available_exams, "ritorno"), "esami"));
 	  snprintf (prompt, 64, _("exam (1-%d, or 0 to cancel): "), exam_total); 
 	  exam_n = readline_uint (prompt);
-	  if (!exam_n)
-	    continue;
-	  
+
+	  if (!exam_n || exam_n > exam_total)
+	    {
+	      if (exam_n > exam_total)
+		printf (_("that doesn't exist!\n\n"));
+	      
+	      continue;
+	    }
+	      
 	  /* index provided by user starts by one, internal one starts from zero */
 	  request_available_exam_dates (exam_n - 1); 
 	  print_available_exam_dates ();
-	  int session_total = json_array_size (json_object_get (json_object_get (available_exam_dates, "ritorno"), "appelli"));
-	  if (!session_total)
+	  int sess_total = json_array_size (json_object_get (json_object_get (available_exam_dates, "ritorno"), "appelli"));
+	  if (!sess_total)
 	    continue;
 	  
-	  snprintf (prompt, 64, _("session (1-%d, or 0 to cancel): "), session_total);
+	  snprintf (prompt, 64, _("session (1-%d, or 0 to cancel): "), sess_total);
 	  sess_n = readline_uint (prompt);
-	  if (!sess_n)
-	    continue;
+
+	  if (!sess_n || sess_n > sess_total)
+	    {
+	      if (sess_n > sess_total)
+		printf (_("that doesn't exist!\n\n"));
+	      continue;
+	    }
 	  
-	  print_given_exam_date (exam_n - 1, sess_n - 1);
+	  reserve_exam (sess_n);
+	  request_active_reservations ();
 	}
       
       else if (STREQ (choice, "a") || STREQ (choice, "a!"))
