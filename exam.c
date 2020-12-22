@@ -129,8 +129,7 @@ print_exam_list (const struct exam_l *ex_l)
 void
 print_exams_json (const json_t *ex)
 {
-  json_t *rit = json_object_get (ex, "ritorno");
-  json_t *esami = json_object_get (rit, "esami");
+  json_t *esami = json_object_get (json_object_get (ex, "ritorno"), "esami");
 
   json_t *x;
   int i;
@@ -163,8 +162,7 @@ void print_available_exams (void)
 
 void print_available_exams_briefly (void)
 {
-  json_t *rit = json_object_get (available_exams, "ritorno");
-  json_t *esami = json_object_get (rit, "esami");
+  json_t *esami = json_object_get (json_object_get (available_exams, "ritorno"), "esami");
 
   json_t *x;
   int i;
