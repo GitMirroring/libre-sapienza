@@ -146,6 +146,8 @@ print_exams_json (const json_t *ex)
     }
   if (i==0)
     printf ("there is no exam\n");
+
+  putchar ('\n');
 }
 
 
@@ -251,7 +253,7 @@ print_available_exam_dates (void)
 	      json_string_value (json_object_get (x, "note")));
     }
   if (i==0)
-    printf (_("there is no session available\n"));
+    printf (_("there is no session available\n\n"));
 }
 
 
