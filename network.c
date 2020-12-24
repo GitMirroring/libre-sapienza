@@ -352,6 +352,12 @@ reserve_exam (int sess_n)
 
 
 int
+delete_reservation (int n)
+{
+  return 0;
+}
+
+int
 request_student_info (void)
 {
   json_error_t error;

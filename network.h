@@ -79,6 +79,9 @@ int request_available_exam_dates (int index);
 int reserve_exam (int sess_n);
 
 
+int delete_reservation (int n);
+
+
 int request_student_info (void);
 
 
