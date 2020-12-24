@@ -53,7 +53,8 @@ main (int argc, char *argv[])
   const char *pass = NULL;  /* password */
   unsigned int exam_n;               /* exam chosen by user */
   unsigned int sess_n;               /* session chosen by user during reservation */
-
+  char prompt [64];
+  
   /* user choice in the main menu */
   char *choice = NULL;
 
@@ -114,7 +115,6 @@ main (int argc, char *argv[])
 	  
 	  print_available_exams_briefly ();
 
-	  char prompt [64];
 	  int exam_total = json_array_size (json_object_get (json_object_get (available_exams, "ritorno"), "esami"));
 	  snprintf (prompt, 64, _("exam (1-%d, or 0 to cancel): "), exam_total); 
 	  exam_n = readline_uint (prompt);
@@ -144,10 +144,30 @@ main (int argc, char *argv[])
 	      continue;
 	    }
 	  
-	  reserve_exam (sess_n);
+	  reserve_exam (sess_n-1);
 	  request_active_reservations ();
 	}
-      
+
+      else if (STREQ (choice, "d"))
+	{
+	  if (!active_reservations)
+	    request_active_reservations ();
+
+	  int tot_res = print_active_reservations_briefly ();
+	  if (!tot_res)
+	    continue;
+	  snprintf (prompt, 64, _("reservation (1-%d, or 0 to cancel): "), tot_res); 
+	  int res_n = readline_uint (prompt);
+	  if (!res_n || res_n > tot_res)
+	    {
+	      if (res_n > tot_res)
+		printf (_("that doesn't exist!\n"));
+	      
+	      continue;
+	    }
+	  delete_reservation (res_n - 1);
+	}
+	      
       else if (STREQ (choice, "a") || STREQ (choice, "a!"))
 	{
 	  if (!available_exams || STREQ (choice, "a!"))
@@ -225,7 +245,9 @@ print_help (void)
 	    "q - quit\n"
 	    "h - print this help\n\n"
 	    ""
-	    "p - reserve exam\n\n"
+	    "p - reserve exam\n"
+	    "d - delete reservation\n\n"
+	    ""
 	    "the following commands, when followed by !, request information from the server\n"
 	    "even if cache is available. use this feature wisely\n\n"
 	    ""
