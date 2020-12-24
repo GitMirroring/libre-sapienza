@@ -82,7 +82,7 @@ void print_active_reservations (void);
 
 
 /* print active reservations, one per line */
-void print_active_reservations_briefly (void);
+int print_active_reservations_briefly (void);
 
 
 void print_available_exam_dates (void);

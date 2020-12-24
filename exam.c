@@ -198,7 +198,7 @@ print_active_reservations (void)
 
 
 /* print active reservations, one per line */
-void
+int
 print_active_reservations_briefly (void)
 {
   json_t *appelli = json_object_get (json_object_get (active_reservations, "ritorno"), "appelli");
@@ -208,16 +208,18 @@ print_active_reservations_briefly (void)
   
   for (i = 0, x = json_array_get (appelli, 0); x; x = json_array_get (appelli, ++i))
     {
-      printf (_("%2d - %s, %.1f cfus, %s\n"),
+      printf (_("%2d - %s, %.1f cfus, %s, %s\n"),
 	      i+1, json_string_value (json_object_get (x, "descrizione")),
 	      json_real_value (json_object_get (x, "cfu")),
-	      json_string_value (json_object_get (x, "ssd")));
+	      json_string_value (json_object_get (x, "ssd")),
+	      json_string_value (json_object_get (x, "dataAppe")));
     }
   if (i==0)
     printf (_("there is no reservation\n"));
 
   putchar ('\n');
-  
+
+  return i;
 }
 
 void
